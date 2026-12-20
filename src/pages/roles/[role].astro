@@ -1,0 +1,15 @@
+---
+import ResumeView from '../../components/ResumeView.astro';
+import type { ResumeRole } from '../../lib/resume';
+
+export function getStaticPaths() {
+  const roles: Exclude<ResumeRole, 'full'>[] = ['sre', 'analyst'];
+  return roles.map((role) => ({
+    params: { role },
+  }));
+}
+
+const { role } = Astro.params as { role: Exclude<ResumeRole, 'full'> };
+---
+
+<ResumeView role={role} lang="en" />

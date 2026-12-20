@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  hasBorder?: boolean;
+}
+
+const { id, title, hasBorder = true } = Astro.props;
+---
+
+<section
+  aria-labelledby={id}
+  class:list={[
+    'flex flex-col gap-3',
+    hasBorder && 'border-t border-[#E2E8F0] pt-4 dark:border-[#334155]',
+  ]}
+>
+  <h2
+    id={id}
+    class="text-[18px] font-semibold leading-6 tracking-[-0.15px] text-[#0F172A] dark:text-[#F8FAFC]"
+  >
+    {title}
+  </h2>
+  <slot />
+</section>

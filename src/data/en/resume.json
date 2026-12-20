@@ -1,0 +1,362 @@
+{
+  "basics": {
+    "name": "Efstathios Iosifidis, DVM",
+    "label": "Senior Site Reliability & DevOps Engineer | IT Systems Analyst | Open Source Community Leader",
+    "email": "eiosifidis@gmail.com",
+    "phone": "+30 6999311075",
+    "url": "https://iosifidis.gr",
+    "summary": "Accomplished Site Reliability & DevOps Engineer, IT Systems Analyst, and Open Source Community Leader with proven expertise in maintaining high service uptime (99%+) across core infrastructure. Skilled in automation and orchestration using Ansible, Docker, Nginx, Caddy, and Traefik, alongside robust monitoring stacks including Prometheus, Grafana, and Zabbix. Adept at establishing comprehensive technical documentation, standardizing engineering workflows, and authoring end-to-end systems analysis deliverables. Dedicated to driving operational reliability, scaling technical solutions, and cultivating vibrant open-source communities.",
+    "location": {
+      "city": "Thessaloniki",
+      "countryCode": "GR"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "eiosifidis",
+        "url": "https://www.linkedin.com/in/eiosifidis"
+      },
+      {
+        "network": "GitHub",
+        "username": "iosifidis",
+        "url": "https://github.com/iosifidis"
+      },
+      {
+        "network": "GitLab",
+        "username": "iosifidis",
+        "url": "https://gitlab.com/iosifidis"
+      },
+      {
+        "network": "X",
+        "username": "@nexteiosifidis",
+        "url": "https://x.com/nexteiosifidis"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "GFOSS",
+      "position": "Senior Site Reliability Engineer (SRE) & DevOps | IT Business Analyst | Community Engineer",
+      "url": "https://gfoss.eu/",
+      "location": "GR",
+      "startDate": "2025-02",
+      "summary": "As a key contributor at GFOSS, I drive operational excellence and reliability across cloud and on-premise infrastructure while supporting open-source community growth and systems design.",
+      "highlights": [
+        "Reliability & uptime management: Maintained 99%+ uptime across core services using robust monitoring and alerting stacks, including Prometheus, Grafana, Zabbix, and Uptime Kuma.",
+        "Infrastructure automation & security: Automated provisioning and CI/CD deployment pipelines using Ansible, Docker, and GitLab/GitHub. Configured reverse proxies (Nginx, Caddy, Traefik) and enhanced server security with ferm firewall and fail2ban, validating setups in sandbox environments.",
+        "Knowledge base & standardization: Built comprehensive technical documentation from scratch, standardizing engineering workflows and facilitating seamless onboarding for team members.",
+        "Systems analysis & deliverables: Authored detailed technical deliverables, system specs, and functional designs for public sector and SME projects.",
+        "Open source community development: Managed end-to-end event planning, logistics, and execution while actively engaging in community advocacy for open-source initiatives."
+      ],
+      "x_roles": ["full", "sre", "analyst"]
+    },
+    {
+      "name": "IVOLUNTRY (Startup)",
+      "position": "Project Manager / IT Systems Analyst",
+      "url": "https://ivoluntry.com/",
+      "location": "Thessaloniki, GR",
+      "startDate": "2024-03",
+      "highlights": [
+        "Spearheaded the preparation phase by conducting feasibility studies and developing comprehensive system requests.",
+        "Enhanced system design efficiency by creating UML activity diagrams, use cases, detailed user stories, and EPICs."
+      ],
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "name": "Netcompany - Intrasoft",
+      "position": "Public Sector Business Analyst Intern",
+      "location": "Thessaloniki, GR",
+      "startDate": "2023-11",
+      "endDate": "2024-01",
+      "highlights": [
+        "Performed reverse engineering of legacy PL/SQL codebases, facilitating the modernization and optimization of public sector software systems for enhanced efficiency and maintainability."
+      ],
+      "x_roles": ["full", "analyst"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Macedonia, Thessaloniki, Greece",
+      "area": "Software Development and Cloud",
+      "studyType": "Master of Science",
+      "startDate": "2024-10",
+      "endDate": "2026-02",
+      "courses": [
+        "JAVA",
+        "Spring Boot",
+        "Python",
+        "Big Data",
+        "Apache Hadoop",
+        "Apache Spark",
+        "Cloud",
+        "AI",
+        "ML",
+        "Data Management and Analytics in the Cloud",
+        "Digital Transformation"
+      ],
+      "highlights": [
+        "Thesis: Developing & Evaluating a Veterinary Clinic System using AI Code Assistants, focusing on Code Quality & Prompting."
+      ],
+      "x_roles": ["full", "sre", "analyst"]
+    },
+    {
+      "institution": "University of Macedonia, Thessaloniki, Greece",
+      "area": "Applied Informatics - Information Systems",
+      "studyType": "Bachelor of Science",
+      "startDate": "2020-09",
+      "endDate": "2024-07",
+      "courses": ["C", "JAVA", "PHP", "HTML", "CSS", "JavaScript", ".NET"],
+      "highlights": [
+        "Member, Gender Equality and Anti-Discrimination Committee",
+        "Student Representative in Assembly and Deanery",
+        "Lead, Google Developer Student Club (GDSC UoM)",
+        "Founder, Open Source Team (https://opensource.uom.gr/)"
+      ],
+      "x_roles": ["full", "sre", "analyst"]
+    },
+    {
+      "institution": "Aristotle University of Thessaloniki, Greece",
+      "area": "Doctor of Veterinary Medicine",
+      "studyType": "Bachelor of Science",
+      "endDate": "2017-03",
+      "x_roles": ["full"]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "keywords": ["Python", "Java", "C", "SQL", "PHP", "JavaScript", "HTML", "CSS"],
+      "x_roles": ["full", "sre", "analyst"]
+    },
+    {
+      "name": "Infrastructure, DevOps & Cloud",
+      "keywords": [
+        "Ansible",
+        "Docker",
+        "Linux (Ubuntu, openSUSE, Fedora)",
+        "Nginx",
+        "Caddy",
+        "Traefik",
+        "Prometheus",
+        "Grafana",
+        "Zabbix",
+        "Uptime Kuma",
+        "ferm",
+        "fail2ban",
+        "Git",
+        "GitLab CI/CD",
+        "GitHub Actions"
+      ],
+      "x_roles": ["full", "sre"]
+    },
+    {
+      "name": "Systems Analysis & Project Management",
+      "keywords": [
+        "BPMN",
+        "DMN",
+        "GANTT",
+        "UML",
+        "SCRUM",
+        "Jira",
+        "Notion",
+        "Asana",
+        "Spring Boot",
+        "Claude",
+        "Gemini"
+      ],
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "name": "Soft Skills",
+      "keywords": [
+        "Public Speaking",
+        "Leadership",
+        "Decision Making",
+        "Team Player",
+        "Project Coordination",
+        "Project Management",
+        "Gather Requirements",
+        "Technical Writing"
+      ],
+      "x_roles": ["full", "sre", "analyst"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "LibreHub.gr",
+      "description": "Built a modern directory of free and open-source software (FOSS).",
+      "keywords": ["Astro", "Tailwind CSS", "Docker"],
+      "roles": ["Developer"],
+      "url": "https://github.com/iosifidis/librehub.gr",
+      "x_roles": ["full", "sre"]
+    },
+    {
+      "name": "LibreCompass",
+      "description": "Interactive decision guide wizard for discovering FOSS alternatives.",
+      "keywords": ["React", "TypeScript", "Vite 6", "Tailwind CSS 4", "Framer Motion", "Lucide React"],
+      "roles": ["Developer"],
+      "url": "https://github.com/iosifidis/librecompass",
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "name": "Physio+",
+      "description": "Led a team of 8 developers to deliver an Android app for physiotherapists. Developed a module and won Best Assignment for user-friendly interface and functionality.",
+      "keywords": ["Java", "Android Studio"],
+      "roles": ["Project Manager", "Developer"],
+      "url": "https://github.com/Physio-plus-org",
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "name": "myUoM",
+      "description": "Interactive information system for student-university interaction (https://my.uom.gr). Led a team of 10 developers to deliver the system 10 days ahead of schedule while managing stakeholder communications.",
+      "keywords": ["React"],
+      "roles": ["Project Manager", "Developer"],
+      "url": "https://github.com/open-source-uom/myuom",
+      "x_roles": ["full", "analyst"]
+    }
+  ],
+  "awards": [
+    {
+      "title": "2nd Place Winner @ PwC AI Hackathon Unboxed",
+      "summary": "Outfit Buddy: an AI-powered smart wardrobe assistant.",
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "title": "Influential Congress of the Year (KDE Akademy 2023)",
+      "awarder": "Thessaloniki Convention Bureau",
+      "x_roles": ["full", "sre", "analyst"]
+    },
+    {
+      "title": "Winner at Datathon @UoM 2023",
+      "date": "2023",
+      "awarder": "University of Macedonia",
+      "summary": "Revolutionizing Fire Prediction and Safety.",
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "title": "Best Assignment in Mobile Android Application Development: Physio+",
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "title": "Honored for Admission to University with Highest Grade in Exams",
+      "x_roles": ["full"]
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Cisco CyberOps Associate",
+      "issuer": "Cisco",
+      "url": "https://www.credly.com/badges/460b76d9-0f9f-4d99-889d-1d2f6c24dd4a",
+      "x_roles": ["full", "sre"]
+    },
+    {
+      "name": "Certification of Pedagogical and Teaching Competence",
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "name": "Basic Principles of Digital Marketing",
+      "issuer": "Google",
+      "x_roles": ["full"]
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "Google Developer Group Cloud Thessaloniki",
+      "position": "Lead & Event Co-organizer (DevFest 2024, DevFest 2025)",
+      "url": "https://gdg.community.dev/gdg-cloud-thessaloniki/",
+      "x_group": "google",
+      "x_roles": ["full", "sre", "analyst"]
+    },
+    {
+      "organization": "Google Summer of Code & Google Code-In",
+      "position": "Mentor",
+      "highlights": [
+        "GSoC 2024 Mentor — MyUni: Developing a versatile, accessible university WebApp (https://ellak.gr/wiki/index.php?title=Google_Summer_of_Code_2024_proposed_ideas#MyUni)",
+        "GSoC 2019 Mentor — NextCloudPi: Automatic installation and integration of apps and new features (https://cutt.ly/gsoc2019-fani)"
+      ],
+      "x_group": "google",
+      "x_roles": ["full", "sre", "analyst"]
+    },
+    {
+      "organization": "Google Developer Student Club (GDSC) UoM",
+      "position": "Lead",
+      "url": "https://gdsc.community.dev/university-of-macedonia-thessaloniki-greece/",
+      "startDate": "2023",
+      "endDate": "2024",
+      "x_group": "google",
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "organization": "Gender Equality Student Conference at UoM",
+      "position": "Project Manager",
+      "x_group": "community",
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "organization": "JA Greece",
+      "position": "Trainer of Trainers in AI Computer Vision",
+      "x_group": "community",
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "organization": "FOSSCOMM 2024 Conference",
+      "position": "Public Relations",
+      "x_group": "community",
+      "x_roles": ["full"]
+    },
+    {
+      "organization": "KDE Akademy & GUADEC",
+      "position": "Conference Organizing Committee Member",
+      "highlights": [
+        "KDE Akademy 2023 (https://akademy.kde.org/2023/)",
+        "GUADEC 2019 (https://2019.guadec.org/)"
+      ],
+      "x_group": "community",
+      "x_roles": ["full", "sre"]
+    },
+    {
+      "organization": "FOSSCOMM 2021 Conference",
+      "position": "Project Manager",
+      "url": "https://2021.fosscomm.gr/",
+      "x_group": "community",
+      "x_roles": ["full", "analyst"]
+    },
+    {
+      "organization": "Open Source Team, University of Macedonia",
+      "position": "Founding Member",
+      "url": "https://opensource.uom.gr/",
+      "startDate": "2021",
+      "x_group": "community",
+      "x_roles": ["full", "sre"]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Greek",
+      "fluency": "Native"
+    },
+    {
+      "language": "English",
+      "fluency": "C2"
+    },
+    {
+      "language": "Spanish",
+      "fluency": "A2"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0",
+    "lastModified": "2026-12-20",
+    "memberships": [
+      { "name": "GNOME", "url": "https://www.gnome.org/" },
+      { "name": "Ubuntu", "url": "https://ubuntu.com/" },
+      { "name": "openSUSE", "url": "https://www.opensuse.org/" },
+      { "name": "Fedora", "url": "https://fedoraproject.org/" },
+      { "name": "ONLYOFFICE", "url": "https://www.onlyoffice.com/" },
+      { "name": "Nextcloud", "url": "https://nextcloud.com/" },
+      { "name": "GNU Health", "url": "https://www.gnuhealth.org/" },
+      { "name": "IEEE Student Member", "url": "https://www.ieee.org/" },
+      { "name": "Hellenic Veterinary Association" }
+    ]
+  }
+}

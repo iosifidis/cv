@@ -1,0 +1,51 @@
+{
+  "basics": {
+    "name": "Ευστάθιος Ιωσηφίδης, DVM",
+    "label": "Senior Site Reliability & DevOps Engineer | IT Systems Analyst | Open Source Community Leader",
+    "email": "eiosifidis@gmail.com",
+    "phone": "+30 6999311075",
+    "url": "https://iosifidis.gr",
+    "summary": "Μηχανικός Αξιοπιστίας Συστημάτων (SRE) & DevOps, Αναλυτής Πληροφοριακών Συστημάτων και Ηγέτης Κοινοτήτων Ανοιχτού Κώδικα με αποδεδειγμένη εμπειρία στη διατήρηση υψηλής διαθεσιμότητας (99%+). Προσωρινό placeholder για μελλοντική πλήρη ελληνική έκδοση.",
+    "location": {
+      "city": "Θεσσαλονίκη",
+      "countryCode": "GR"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "eiosifidis",
+        "url": "https://www.linkedin.com/in/eiosifidis"
+      },
+      {
+        "network": "GitHub",
+        "username": "iosifidis",
+        "url": "https://github.com/iosifidis"
+      }
+    ]
+  },
+  "work": [],
+  "education": [],
+  "skills": [],
+  "projects": [],
+  "awards": [],
+  "certificates": [],
+  "volunteer": [],
+  "languages": [
+    {
+      "language": "Ελληνικά",
+      "fluency": "Μητρική"
+    },
+    {
+      "language": "Αγγλικά",
+      "fluency": "C2"
+    },
+    {
+      "language": "Ισπανικά",
+      "fluency": "A2"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0",
+    "lastModified": "2026-12-20"
+  }
+}

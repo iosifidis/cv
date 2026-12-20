@@ -1,0 +1,76 @@
+---
+import { formatDateRange } from '../lib/resume';
+
+interface Props {
+  title: string;
+  organization?: string;
+  organizationUrl?: string;
+  location?: string;
+  startDate?: string;
+  endDate?: string;
+  summary?: string;
+  highlights?: string[];
+  dateText?: string;
+}
+
+const {
+  title,
+  organization,
+  organizationUrl,
+  location,
+  startDate,
+  endDate,
+  summary,
+  highlights = [],
+  dateText,
+} = Astro.props;
+
+const formattedDates = dateText ?? formatDateRange(startDate, endDate);
+---
+
+<article class="flex flex-col gap-1.5">
+  <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+    <h3 class="text-[14px] font-semibold leading-5 text-[#0F172A] dark:text-[#F8FAFC]">
+      {title}
+      {organization && (
+        <>
+          {' — '}
+          {organizationUrl ? (
+            <a
+              href={organizationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#1E3A8A] underline decoration-[#CBD5E1] underline-offset-2 hover:decoration-[#1E3A8A] dark:text-[#93C5FD] dark:decoration-[#475569] dark:hover:decoration-[#93C5FD]"
+            >
+              {organization}
+            </a>
+          ) : (
+            <span class="font-medium text-[#334155] dark:text-[#E2E8F0]">{organization}</span>
+          )}
+        </>
+      )}
+    </h3>
+
+    {(formattedDates || location) && (
+      <span class="shrink-0 text-[13px] leading-5 text-[#475569] tabular-nums dark:text-[#CBD5E1]">
+        {formattedDates && <time>{formattedDates}</time>}
+        {formattedDates && location && ' · '}
+        {location}
+      </span>
+    )}
+  </div>
+
+  {summary && (
+    <p class="text-[13px] leading-5 text-[#475569] dark:text-[#CBD5E1]">
+      {summary}
+    </p>
+  )}
+
+  {highlights.length > 0 && (
+    <ul class="list-disc space-y-1 pl-4 text-[13px] leading-5 text-[#0F172A] dark:text-[#F8FAFC]">
+      {highlights.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  )}
+</article>

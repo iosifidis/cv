@@ -1,0 +1,315 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Section from './Section.astro';
+import ExperienceItem from './ExperienceItem.astro';
+import {
+  displayUrl,
+  filterResumeByRole,
+  getResume,
+  ROLE_META,
+  type ResumeRole,
+  type SupportedLang,
+} from '../lib/resume';
+
+interface Props {
+  role?: ResumeRole;
+  lang?: SupportedLang;
+}
+
+const { role = 'full', lang = 'en' } = Astro.props;
+
+const fullResume = getResume(lang);
+const resume = filterResumeByRole(fullResume, role);
+const { basics, work, education, skills, projects, awards, certificates, volunteer, languages, meta } = resume;
+
+const googleVolunteer = volunteer.filter((v) => v.x_group === 'google');
+const communityVolunteer = volunteer.filter((v) => v.x_group !== 'google');
+
+const pageTitle =
+  role === 'full'
+    ? `${basics.name} — ${basics.label}`
+    : `${basics.name} — ${ROLE_META[role].label}`;
+---
+
+<BaseLayout resume={resume} title={pageTitle} lang={lang}>
+  <Header activeRole={role} />
+
+  <main class="mx-auto max-w-[820px] px-4 py-6">
+    <div class="resume-sheet flex flex-col gap-4 rounded-md border border-[#E2E8F0] bg-white p-6 sm:p-11 dark:border-[#334155] dark:bg-[#1E293B]">
+      <!-- Main ATS Header -->
+      <header class="flex flex-col gap-1 border-b border-[#E2E8F0] pb-3 dark:border-[#334155]">
+        <h1 class="text-[26px] font-bold leading-8 tracking-[-0.25px] text-[#0F172A] sm:text-[32px] sm:leading-[38px] sm:tracking-[-0.5px] dark:text-[#F8FAFC]">
+          {basics.name}
+        </h1>
+        <p class="text-[15px] font-semibold leading-5 text-[#475569] sm:text-[16px] dark:text-[#CBD5E1]">
+          {basics.label}
+        </p>
+        <p class="pt-1 text-[13px] leading-relaxed text-[#0F172A] dark:text-[#F8FAFC]">
+          <span>{basics.location.city}, {basics.location.countryCode}</span>
+          {' · '}
+          <a
+            href={`mailto:${basics.email}`}
+            class="underline decoration-[#64748B] underline-offset-2 hover:text-[#1E3A8A] dark:decoration-[#94A3B8] dark:hover:text-[#93C5FD]"
+          >
+            {basics.email}
+          </a>
+          {' · '}
+          <a
+            href={`tel:${basics.phone.replace(/\s+/g, '')}`}
+            class="tabular-nums underline decoration-[#64748B] underline-offset-2 hover:text-[#1E3A8A] dark:decoration-[#94A3B8] dark:hover:text-[#93C5FD]"
+          >
+            {basics.phone}
+          </a>
+          {' · '}
+          <a
+            href={basics.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-[#64748B] underline-offset-2 hover:text-[#1E3A8A] dark:decoration-[#94A3B8] dark:hover:text-[#93C5FD]"
+          >
+            {displayUrl(basics.url)}
+          </a>
+          {basics.profiles.map((profile) => (
+            <>
+              {' · '}
+              <a
+                href={profile.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline decoration-[#64748B] underline-offset-2 hover:text-[#1E3A8A] dark:decoration-[#94A3B8] dark:hover:text-[#93C5FD]"
+              >
+                {displayUrl(profile.url)}
+              </a>
+            </>
+          ))}
+        </p>
+      </header>
+
+      <!-- Professional Summary -->
+      <Section id="heading-summary" title="Professional Summary" hasBorder={false}>
+        <p class="text-pretty text-[13.5px] leading-relaxed text-[#0F172A] dark:text-[#F8FAFC]">
+          {basics.summary}
+        </p>
+      </Section>
+
+      <!-- Technical Skills -->
+      {skills.length > 0 && (
+        <Section id="heading-skills" title="Skills">
+          <div class="flex flex-col gap-1.5 text-[13px] leading-5 text-[#0F172A] dark:text-[#F8FAFC]">
+            {skills.map((group) => (
+              <p>
+                <strong class="font-semibold">{group.name}:</strong>{' '}
+                {group.keywords.join(', ')}
+              </p>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <!-- Experience -->
+      {work.length > 0 && (
+        <Section id="heading-experience" title="Experience">
+          <div class="flex flex-col gap-4">
+            {work.map((item) => (
+              <ExperienceItem
+                title={item.position}
+                organization={item.name}
+                organizationUrl={item.url}
+                location={item.location}
+                startDate={item.startDate}
+                endDate={item.endDate}
+                summary={item.summary}
+                highlights={item.highlights}
+              />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <!-- Education -->
+      {education.length > 0 && (
+        <Section id="heading-education" title="Education">
+          <div class="flex flex-col gap-3">
+            {education.map((edu) => {
+              const degreeTitle = `${edu.studyType} in ${edu.area}`;
+              const eduHighlights = [
+                ...(edu.highlights ?? []),
+                ...(edu.courses && edu.courses.length > 0
+                  ? [`Relevant courses: ${edu.courses.join(', ')}`]
+                  : []),
+              ];
+              return (
+                <ExperienceItem
+                  title={degreeTitle}
+                  organization={edu.institution}
+                  startDate={edu.startDate}
+                  endDate={edu.endDate}
+                  highlights={eduHighlights}
+                />
+              );
+            })}
+          </div>
+        </Section>
+      )}
+
+      <!-- Projects -->
+      {projects.length > 0 && (
+        <Section id="heading-projects" title="Projects">
+          <div class="flex flex-col gap-3">
+            {projects.map((project) => (
+              <article class="flex flex-col gap-1">
+                <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h3 class="text-[14px] font-semibold leading-5 text-[#0F172A] dark:text-[#F8FAFC]">
+                    {project.url ? (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-[#1E3A8A] underline decoration-[#CBD5E1] underline-offset-2 hover:decoration-[#1E3A8A] dark:text-[#93C5FD] dark:decoration-[#475569] dark:hover:decoration-[#93C5FD]"
+                      >
+                        {project.name}
+                      </a>
+                    ) : (
+                      project.name
+                    )}
+                    {project.roles && project.roles.length > 0 && (
+                      <span class="font-normal text-[#475569] dark:text-[#CBD5E1]">
+                        {' '}— {project.roles.join(', ')}
+                      </span>
+                    )}
+                  </h3>
+                  {project.keywords && project.keywords.length > 0 && (
+                    <span class="text-[12px] text-[#475569] dark:text-[#CBD5E1]">
+                      {project.keywords.join(' · ')}
+                    </span>
+                  )}
+                </div>
+                <p class="text-[13px] leading-5 text-[#0F172A] dark:text-[#F8FAFC]">
+                  {project.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <!-- Awards -->
+      {awards.length > 0 && (
+        <Section id="heading-awards" title="Awards">
+          <ul class="list-disc space-y-1 pl-4 text-[13px] leading-5 text-[#0F172A] dark:text-[#F8FAFC]">
+            {awards.map((award) => (
+              <li>
+                <strong class="font-semibold">{award.title}</strong>
+                {award.awarder && <span> — {award.awarder}</span>}
+                {award.summary && <span>: {award.summary}</span>}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <!-- Certifications -->
+      {certificates.length > 0 && (
+        <Section id="heading-certificates" title="Certifications">
+          <ul class="list-disc space-y-1 pl-4 text-[13px] leading-5 text-[#0F172A] dark:text-[#F8FAFC]">
+            {certificates.map((cert) => (
+              <li>
+                {cert.url ? (
+                  <a
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-medium text-[#1E3A8A] underline decoration-[#CBD5E1] underline-offset-2 hover:decoration-[#1E3A8A] dark:text-[#93C5FD] dark:decoration-[#475569] dark:hover:decoration-[#93C5FD]"
+                  >
+                    {cert.name}
+                  </a>
+                ) : (
+                  <span class="font-medium">{cert.name}</span>
+                )}
+                {cert.issuer && <span class="text-[#475569] dark:text-[#CBD5E1]"> — {cert.issuer}</span>}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <!-- Google Volunteer Experience -->
+      {googleVolunteer.length > 0 && (
+        <Section id="heading-google-volunteer" title="Google Volunteer Experience">
+          <div class="flex flex-col gap-3">
+            {googleVolunteer.map((vol) => (
+              <ExperienceItem
+                title={vol.position}
+                organization={vol.organization}
+                organizationUrl={vol.url}
+                startDate={vol.startDate}
+                endDate={vol.endDate}
+                summary={vol.summary}
+                highlights={vol.highlights}
+              />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <!-- Community Volunteer Experience -->
+      {communityVolunteer.length > 0 && (
+        <Section id="heading-community-volunteer" title="Community Volunteer Experience">
+          <div class="flex flex-col gap-3">
+            {communityVolunteer.map((vol) => (
+              <ExperienceItem
+                title={vol.position}
+                organization={vol.organization}
+                organizationUrl={vol.url}
+                startDate={vol.startDate}
+                endDate={vol.endDate}
+                summary={vol.summary}
+                highlights={vol.highlights}
+              />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <!-- Languages -->
+      {languages.length > 0 && (
+        <Section id="heading-languages" title="Languages">
+          <p class="text-[13px] leading-5 text-[#0F172A] dark:text-[#F8FAFC]">
+            {languages.map((langItem, idx) => (
+              <>
+                {idx > 0 && ' · '}
+                <strong class="font-semibold">{langItem.language}:</strong> {langItem.fluency}
+              </>
+            ))}
+          </p>
+        </Section>
+      )}
+
+      <!-- Memberships -->
+      {meta.memberships && meta.memberships.length > 0 && (
+        <Section id="heading-memberships" title="Professional Memberships">
+          <p class="text-[13px] leading-5 text-[#0F172A] dark:text-[#F8FAFC]">
+            {meta.memberships.map((member, idx) => (
+              <>
+                {idx > 0 && ', '}
+                {member.url ? (
+                  <a
+                    href={member.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline decoration-[#CBD5E1] underline-offset-2 hover:text-[#1E3A8A] dark:decoration-[#475569] dark:hover:text-[#93C5FD]"
+                  >
+                    {member.name}
+                  </a>
+                ) : (
+                  <span>{member.name}</span>
+                )}
+              </>
+            ))}
+          </p>
+        </Section>
+      )}
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,113 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { ROLE_META, type ResumeRole } from '../lib/resume';
+
+interface Props {
+  activeRole?: ResumeRole;
+  pdfPath?: string;
+}
+
+const {
+  activeRole = 'full',
+  pdfPath,
+} = Astro.props;
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const roleLinks = [
+  { key: 'full', label: ROLE_META.full.label, href: baseUrl },
+  { key: 'sre', label: ROLE_META.sre.label, href: `${baseUrl}roles/sre/` },
+  { key: 'analyst', label: ROLE_META.analyst.label, href: `${baseUrl}roles/analyst/` },
+] as const;
+
+const resolvedPdfPath = pdfPath ?? `files/${ROLE_META[activeRole].pdfFilename}`;
+const pdfHref = `${baseUrl}${resolvedPdfPath}`;
+---
+
+<!-- Sticky Utility Bar (Hidden in Print) -->
+<nav
+  aria-label="Resume controls"
+  class="print:hidden sticky top-0 z-30 w-full border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm dark:border-[#334155] dark:bg-[#1E293B]/95"
+>
+  <div class="mx-auto flex max-w-[820px] flex-wrap items-center justify-between gap-2 px-4 py-2">
+    <!-- Role Filter Links -->
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Resume role views">
+      {roleLinks.map((role) => {
+        const isActive = activeRole === role.key;
+        return (
+          <a
+            href={role.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-colors',
+              isActive
+                ? 'bg-[#1E3A8A] text-white dark:bg-[#93C5FD] dark:text-[#0F172A]'
+                : 'border border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1] dark:hover:bg-[#334155] dark:hover:text-[#F8FAFC]',
+            ]}
+          >
+            {role.label}
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex flex-wrap items-center gap-2">
+      <span
+        class="inline-flex items-center rounded border border-[#E2E8F0] bg-[#F1F5F9] px-2 py-1 text-xs font-medium text-[#1E3A8A] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#93C5FD]"
+        title="Language: English"
+      >
+        EN
+      </span>
+
+      <ThemeToggle />
+
+      <button
+        type="button"
+        onclick="window.print()"
+        class="inline-flex h-8 items-center gap-1.5 rounded border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1] dark:hover:bg-[#334155] dark:hover:text-[#F8FAFC] cursor-pointer"
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect width="12" height="8" x="6" y="14"></rect>
+        </svg>
+        <span>Print</span>
+      </button>
+
+      <a
+        href={pdfHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex h-8 items-center gap-1.5 rounded bg-[#1E3A8A] px-3 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-[#93C5FD] dark:text-[#0F172A]"
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" x2="12" y1="15" y2="3"></line>
+        </svg>
+        <span>Download PDF</span>
+      </a>
+    </div>
+  </div>
+</nav>

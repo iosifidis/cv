@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import type { Resume } from '../lib/schema';
+
+interface Props {
+  resume: Resume;
+  title?: string;
+  description?: string;
+  lang?: string;
+}
+
+const {
+  resume,
+  title = `${resume.basics.name} — ${resume.basics.label}`,
+  description = resume.basics.summary,
+  lang = 'en',
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://iosifidis.github.io').toString();
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: resume.basics.name,
+  jobTitle: resume.basics.label,
+  description: resume.basics.summary,
+  email: `mailto:${resume.basics.email}`,
+  telephone: resume.basics.phone,
+  url: resume.basics.url,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: resume.basics.location.city,
+    addressCountry: resume.basics.location.countryCode,
+  },
+  sameAs: resume.basics.profiles.map((p) => p.url),
+  knowsLanguage: resume.languages.map((l) => l.language),
+};
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD Person Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+
+    <!-- Theme initialization (prevents FOUC) -->
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased transition-colors duration-150 dark:bg-[#0F172A] dark:text-[#F8FAFC]">
+    <slot />
+  </body>
+</html>
