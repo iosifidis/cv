@@ -1,11 +1,11 @@
 {
   "basics": {
     "name": "Efstathios Iosifidis, DVM",
-    "label": "Senior Site Reliability & DevOps Engineer | IT Systems Analyst | Open Source Community Leader",
+    "label": "Senior Site Reliability & DevOps Engineer | IT Systems Analyst | Open Source Advocate",
     "email": "eiosifidis@gmail.com",
     "phone": "+30 6999311075",
     "url": "https://iosifidis.gr",
-    "summary": "Accomplished Site Reliability & DevOps Engineer, IT Systems Analyst, and Open Source Community Leader with proven expertise in maintaining high service uptime (99%+) across core infrastructure. Skilled in automation and orchestration using Ansible, Docker, Nginx, Caddy, and Traefik, alongside robust monitoring stacks including Prometheus, Grafana, and Zabbix. Adept at establishing comprehensive technical documentation, standardizing engineering workflows, and authoring end-to-end systems analysis deliverables. Dedicated to driving operational reliability, scaling technical solutions, and cultivating vibrant open-source communities.",
+    "summary": "Accomplished Site Reliability & DevOps Engineer, IT Systems Analyst, and Open Source Advocate with proven expertise in maintaining high service uptime (99%+) across core infrastructure. Skilled in automation and orchestration using Ansible, Docker, Nginx, Caddy, and Traefik, alongside robust monitoring stacks including Prometheus, Grafana, and Zabbix. Adept at establishing comprehensive technical documentation, standardizing engineering workflows, and authoring end-to-end systems analysis deliverables. Dedicated to driving operational reliability, scaling technical solutions, and cultivating vibrant open-source communities.",
     "location": {
       "city": "Thessaloniki",
       "countryCode": "GR"
@@ -20,16 +20,6 @@
         "network": "GitHub",
         "username": "iosifidis",
         "url": "https://github.com/iosifidis"
-      },
-      {
-        "network": "GitLab",
-        "username": "iosifidis",
-        "url": "https://gitlab.com/iosifidis"
-      },
-      {
-        "network": "X",
-        "username": "@nexteiosifidis",
-        "url": "https://x.com/nexteiosifidis"
       }
     ]
   },
